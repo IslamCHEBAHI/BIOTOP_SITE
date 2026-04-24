@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Medical BioTop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="loader">
+    <img src="logo medical biotop.png" alt="logo">
+</div>
+
+<div class="navbar">
+
+    <div class="icon">
+        <img src="logo medical biotop.png" alt="logo" height="60">
+    </div>
+
+    <div class="menu">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="product.html">Product</a></li>
+            <li><a href="service.html">Service</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </div>
+
+    <div class="search">
+        <input type="text" class="srch" placeholder="Search...">
+        <button class="btn">Search</button>
+    </div>
+
+</div>
+
+<div class="hero">
+    <!-- Partie gauche texte --> 
+     <div class="hero-text"> 
+        <h1>Medical BioTop</h1> 
+        <p> Esprit d’équipe – Respect – Esprit de conquête  Orientation vers la performance – RSE </p>
+        <!-- LOGO CENTRÉ -->
+         <div class="logo-group">
+             <img src="experience.png" class="hero-logo" alt="logo">
+
+            <!-- EXPERIENCE -->
+            <div class="experience-box">
+                 <span id="counter">1</span> 
+                 <br>years experience
+            </div>
+        </div> 
+    </div>
+
+    <!-- Partie droite slider -->
+    <div class="hero-slider">
+        <div class="slides">
+            <img src="1.jpg">
+            <img src="2.jpg">
+            <img src="3.jpg">
+            <img src="1.jpg">
+        </div>
+    </div>
+
+</div>
+
+<div class="brands-section">
+
+    <h2>Exclusive Brand Partners</h2>
+    <p>Authorized importer and distributor of international medical and dental brands</p>
+
+    <div class="brands-slider">
+        <div class="brands-track">
+
+            <div class="brand"><img src="shofu-logo.png" alt=""></div>
+            <div class="brand"><img src="logo sia.webp" alt=""></div>
+            <div class="brand"><img src="diadent_logo.png" alt=""></div>
+            <div class="brand"><img src="sena_logo.webp" alt=""></div>
+            <div class="brand"><img src="elegoo_logo.webp" alt=""></div>
+            <div class="brand"><img src="akrodent.png" alt=""></div>
+            <div class="brand"><img src="concept_logo.png" alt=""></div>
+            <div class="brand"><img src="denco_logo.png" alt=""></div>
+
+            <div class="brand"><img src="shofu-logo.png" alt=""></div>
+            <div class="brand"><img src="logo sia.webp" alt=""></div>
+            <div class="brand"><img src="diadent_logo.png" alt=""></div>
+            <div class="brand"><img src="sena_logo.webp" alt=""></div>
+            <div class="brand"><img src="elegoo_logo.webp" alt=""></div>
+            <div class="brand"><img src="akrodent.png" alt=""></div>
+            <div class="brand"><img src="concept_logo.png" alt=""></div>
+            <div class="brand"><img src="denco_logo.png" alt=""></div>
+
+        </div>
+    </div>
+
+</div>
+
+<div class="about-section">
+
+    <div class="about-left">
+    <h2>About Us</h2>
+
+    <p class="line"><strong>Medical BIOTOP Algérie</strong></p>
+    <p class="line">Import and distribution of medical and dental equipment.</p>
+
+    <p class="line"><strong>Address:</strong> 92 Tarik Ibn Ziyad St., Birkhadem, Algiers, Algeria</p>
+    <p class="line"><strong>Phone:</strong> +213 28 17 72 55</p>
+    <p class="line"><strong>Email:</strong> contact@medicalbiotop.com</p>
+
+    <p class="line work-hours"><strong>Working Hours:</strong></p>
+    <p class="line work-hours1">
+        Sunday – Thursday: 08:30 – 16:30<br>
+        Friday – Saturday: Closed
+    </p>
+</div>
+
+    <div class="about-right">
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d853.9701134079262!2d3.0542872540044406!3d36.71794790860341!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMzbCsDQzJzA0LjciTiAzwrAwMycxNS4yIkU!5e1!3m2!1sfr!2sdz!4v1776532047663!5m2!1sfr!2sdz"
+            width="100%" 
+            height="100%" 
+            style="border:0;" 
+            allowfullscreen
+            loading="lazy">
+        </iframe>
+    </div>
+
+</div>
+
+<!-- script du incrimentation -->
+<script>
+let count = 1;
+const counter = document.getElementById("counter");
+
+const interval = setInterval(() => {
+    count++;
+    counter.textContent = count;
+
+    if(count === 5){
+        clearInterval(interval);
+    }
+}, 1000); // vitesse (300ms)
+</script>
+
+<!-- script du loader -->
+<script>
+window.addEventListener("load", function () {
+    const loader = document.getElementById("loader");
+
+    setTimeout(() => {
+        loader.style.opacity = "0";
+        loader.style.transition = "0.5s";
+
+        setTimeout(() => {
+            loader.style.display = "none";
+        }, 500);
+
+    }, 1500); // durée du loader
+});
+</script>
+
+<!-- script du animation du about-us -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const section = document.querySelector(".about-left");
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                const lines = entry.target.querySelectorAll(".line");
+
+                lines.forEach((el, index) => {
+                    setTimeout(() => {
+                        el.classList.add("show");
+                    }, index * 250);
+                });
+
+            }
+        });
+    }, { threshold: 0.3 });
+
+    observer.observe(section);
+
+});
+</script>
+</body>
+
+</html>
